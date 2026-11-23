@@ -44,7 +44,7 @@ func TestTaskRepository_OwnershipIsolation(t *testing.T) {
 		t.Errorf("List as bob = %v, %v; want empty", list, err)
 	}
 
-	// Alice's task must be untouched by all of that.
+	
 	got, err := repo.Get(ctx, alice, task.ID)
 	if err != nil {
 		t.Fatalf("Get as alice: %v", err)
@@ -102,14 +102,14 @@ func TestTaskRepository_ListFilterAndOrder(t *testing.T) {
 	}
 }
 
-// This is Lesson 3's lost-update scenario, as an executable test.
+
 func TestTaskRepository_ConcurrentPatchesDontLoseUpdates(t *testing.T) {
 	pool := requireDB(t)
 	ctx := context.Background()
 	repo := postgres.NewTaskRepository(pool)
 	owner := createUser(t, pool, "a@example.com")
 
-	for i := 0; i < 20; i++ { // repeat: races are probabilistic
+	for i := 0; i < 20; i++ {
 		task := newTask(t, repo, owner, "original")
 
 		var wg sync.WaitGroup
@@ -159,7 +159,7 @@ func TestUserRepository(t *testing.T) {
 	})
 
 	t.Run("database rejects mixed-case email", func(t *testing.T) {
-		// Bypass the service's normalization to prove the CHECK constraint is a real backstop.
+		
 		assertRejected(t, pool, `INSERT INTO users (email, password_hash) VALUES ('Mixed@Example.com', 'x')`)
 	})
 }

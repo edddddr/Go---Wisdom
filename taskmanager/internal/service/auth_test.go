@@ -45,7 +45,7 @@ func (f *fakeUserRepo) GetEmail(ctx context.Context, email string) (*domain.User
 }
 
 func newAuthService(t *testing.T) *service.AuthService {
-	t.Helper() // failures are reported at the caller's line, not here
+	t.Helper() 
 	svc, err := service.NewAuthService(
 		newFakeUserRepo(),
 		[]byte("test-secret-test-secret-test-secret!"),

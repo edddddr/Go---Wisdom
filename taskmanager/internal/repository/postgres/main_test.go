@@ -17,15 +17,15 @@ import (
 	"github.com/edddddr/taskmanager/internal/repository/postgres"
 )
 
-// testPool is nil in -short mode; requireDB then skips the test.
+
 var testPool *pgxpool.Pool
 
 func TestMain(m *testing.M) {
-	flag.Parse() // testing.Short() panics if flags aren't parsed yet
+	flag.Parse() 
 	if testing.Short() {
 		os.Exit(m.Run())
 	}
-	// os.Exit skips defers, so the real work lives in a function that RETURNS a code.
+	
 	os.Exit(runWithDB(m))
 }
 
@@ -64,14 +64,13 @@ func runWithDB(m *testing.M) int {
 	return m.Run()
 }
 
-// applyMigrations runs every *.up.sql in order. With no query arguments, pgx
-// uses the simple protocol, which allows several statements per Exec.
+
 func applyMigrations(ctx context.Context, pool *pgxpool.Pool, dir string) error {
 	files, err := filepath.Glob(filepath.Join(dir, "*.up.sql"))
 	if err != nil {
 		return err
 	}
-	sort.Strings(files) // zero-padded numbers sort correctly
+	sort.Strings(files) 
 	for _, f := range files {
 		sql, err := os.ReadFile(f)
 		if err != nil {
@@ -84,7 +83,7 @@ func applyMigrations(ctx context.Context, pool *pgxpool.Pool, dir string) error 
 	return nil
 }
 
-// requireDB skips in -short mode, otherwise resets the data so each test starts clean.
+
 func requireDB(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	if testPool == nil {
