@@ -26,7 +26,7 @@ func Load() (Config, error)  {
 		Port: getEnv("PORT", "8080"),
 		DatabaseURL: os.Getenv("DATABASE_URL"),
 		JWTSecret : os.Getenv("JWT_SECRET"),
-		LogLevel:       getEnv("LOG_LEVEL", "info"),
+		LogLevel:   getEnv("LOG_LEVEL", "info"),
 		TrustedProxies: splitList(os.Getenv("TRUSTED_PROXIES")),
 		MetricsPort: getEnv("METRICS_PORT", "9090"),
 	}
